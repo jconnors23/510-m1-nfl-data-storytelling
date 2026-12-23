@@ -15,20 +15,24 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # 32-team ranking (one row per team) written by record_vs_diff.py.
 TABLE_PATH = REPO_ROOT / "data" / "processed" / "2024_record_vs_diff.csv"
 FIGURES_DIR = REPO_ROOT / "data" / "figures"
+DOCS_FIGURES_DIR = REPO_ROOT / "docs" / "figures"
 OUT_PATH = FIGURES_DIR / "engineered-features.png"
 
-TITLE_COLOR = "#222222"
-MUTED_TEXT = "#5a6570"
+PAPER = "#f6f5f8"
+TITLE_COLOR = "#3b1a78"
+AMBER = "#d97706"
+ORANGE = "#c2410c"
+MUTED_TEXT = "#55525c"
 # Group tints: point differential, rankings, gap — light so body text stays readable.
 GROUP_COLORS = {
-    "Point differential": "#eef1f4",
-    "Two rankings": "#e8eef4",
-    "Gap between rankings": "#f6eeef",
+    "Point differential": "#ece9f2",
+    "Two rankings": "#ebe5f7",
+    "Gap between rankings": "#fde8dc",
 }
 ACCENT = {
-    "Point differential": "#5c6b7a",
-    "Two rankings": "#3d5a73",
-    "Gap between rankings": "#c41e3a",
+    "Point differential": "#6b6280",
+    "Two rankings": "#3b1a78",
+    "Gap between rankings": ORANGE,
 }
 
 
@@ -124,7 +128,8 @@ def plot_feature_map(kc: pd.Series, out_path: Path = OUT_PATH) -> Path:
     ax.set_xlim(0, fig_w)
     ax.set_ylim(0, fig_h)
     ax.axis("off")
-    fig.patch.set_facecolor("white")
+    fig.patch.set_facecolor(PAPER)
+    ax.set_facecolor(PAPER)
 
     fig.text(
         0.5,
@@ -140,7 +145,7 @@ def plot_feature_map(kc: pd.Series, out_path: Path = OUT_PATH) -> Path:
     # Underline rule centered beneath the title.
     fig.add_artist(
         plt.Line2D([0.32, 0.68], [0.925, 0.925], transform=fig.transFigure,
-                   color=TITLE_COLOR, linewidth=1.6)
+                   color=AMBER, linewidth=2.2)
     )
     fig.text(
         0.5,
@@ -165,7 +170,7 @@ def plot_feature_map(kc: pd.Series, out_path: Path = OUT_PATH) -> Path:
             boxstyle="round,pad=0.01,rounding_size=0.06",
             linewidth=0,
             edgecolor="none",
-            facecolor="#f4f6f8",
+            facecolor="#efedf3",
             transform=ax.transData,
             clip_on=False,
         )
@@ -245,7 +250,10 @@ def plot_feature_map(kc: pd.Series, out_path: Path = OUT_PATH) -> Path:
 
     fig.subplots_adjust(left=0.02, right=0.98, top=0.88, bottom=0.08)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=180, bbox_inches="tight", facecolor="white")
+    fig.savefig(out_path, dpi=180, bbox_inches="tight", facecolor=PAPER)
+    docs_out = DOCS_FIGURES_DIR / out_path.name
+    docs_out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(docs_out, dpi=180, bbox_inches="tight", facecolor=PAPER)
     plt.close(fig)
     return out_path
 

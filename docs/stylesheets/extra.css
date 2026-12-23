@@ -1,97 +1,315 @@
-/* Slightly larger, more readable body text across the site. */
+/* Oswald is the condensed headline face shared with NFL Prediction Analytics.
+   It must be the first rule in the file for the browser to load it. Inter
+   (body) and JetBrains Mono (code) are loaded by the Material theme from
+   mkdocs.yml. */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap");
+
+.md-sidebar--secondary,
+.md-nav--secondary {
+  display: none !important;
+}
+
 .md-typeset {
-  font-size: 1.02rem;
+  font-size: 0.95rem;
   line-height: 1.7;
 }
 
-/* Roomier headings so pages are easy to scan. */
-.md-typeset h1 {
-  font-size: 2.1rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+.md-nav {
+  font-size: 0.88rem;
 }
 
-.md-typeset h2 {
-  font-size: 1.55rem;
-  margin-top: 2.2rem;
-}
-
-.md-typeset h3 {
-  font-size: 1.2rem;
-  margin-top: 1.6rem;
-}
-
-/* A comfortable reading width on wide screens. */
 .md-grid {
   max-width: 62rem;
 }
 
-/* Charts: center, frame, and let them scale down on small screens. */
+:root {
+  --nfl-headline: "Oswald", "Arial Narrow", sans-serif;
+}
+
+[data-md-color-scheme="default"] {
+  --nfl-brand: #3b1a78;
+  --nfl-brand-soft: #d9cfef;
+  --nfl-link: #5b21b6;
+  --nfl-heading: #3b1a78;
+  --nfl-orange: #c2410c;
+  --nfl-gold: #8a6100;
+  --nfl-amber: #d97706;
+  --nfl-line: #d6d3dc;
+  --nfl-stripe: #efedf3;
+  --nfl-footer: #141218;
+
+  --md-primary-fg-color: var(--nfl-brand);
+  --md-primary-fg-color--light: #5b21b6;
+  --md-primary-fg-color--dark: #2a1257;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.82);
+  --md-accent-fg-color: var(--nfl-orange);
+  --md-accent-fg-color--transparent: rgba(194, 65, 12, 0.1);
+
+  --md-default-bg-color: #f6f5f8;
+  --md-default-fg-color: #141218;
+  --md-default-fg-color--light: #55525c;
+  --md-default-fg-color--lighter: #8e8a96;
+  --md-default-fg-color--lightest: var(--nfl-line);
+  --md-typeset-color: #141218;
+  --md-typeset-a-color: var(--nfl-link);
+  --md-code-bg-color: #ece9f2;
+  --md-code-fg-color: #1e1235;
+  --md-footer-bg-color: var(--nfl-footer);
+  --md-footer-bg-color--dark: #08070b;
+
+  --md-mermaid-node-bg-color: #ebe5f7;
+  --md-mermaid-node-fg-color: #1e1235;
+  --md-mermaid-edge-color: #3b1a78;
+  --md-mermaid-label-bg-color: #f6f5f8;
+  --md-mermaid-label-fg-color: #1e1235;
+}
+
+[data-md-color-scheme="slate"] {
+  --nfl-brand: #1e1235;
+  --nfl-brand-soft: #c9b8f0;
+  --nfl-link: #c4b5fd;
+  --nfl-heading: #e4dcfb;
+  --nfl-orange: #fb923c;
+  --nfl-gold: #facc15;
+  --nfl-amber: #fbbf24;
+  --nfl-line: #34303d;
+  --nfl-stripe: #221e29;
+  --nfl-footer: #08070b;
+
+  --md-primary-fg-color: var(--nfl-brand);
+  --md-primary-fg-color--light: #2e1d52;
+  --md-primary-fg-color--dark: #140b25;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.82);
+  --md-accent-fg-color: var(--nfl-orange);
+  --md-accent-fg-color--transparent: rgba(251, 146, 60, 0.12);
+
+  --md-default-bg-color: #0e0c12;
+  --md-default-fg-color: #f4f2f7;
+  --md-default-fg-color--light: #b4afbe;
+  --md-default-fg-color--lighter: #8e8a96;
+  --md-default-fg-color--lightest: var(--nfl-line);
+  --md-typeset-color: #f4f2f7;
+  --md-typeset-a-color: var(--nfl-link);
+  --md-code-bg-color: #1a1720;
+  --md-code-fg-color: #e9e4f5;
+  --md-footer-bg-color: var(--nfl-footer);
+  --md-footer-bg-color--dark: #000000;
+
+  --md-mermaid-node-bg-color: #241a3a;
+  --md-mermaid-node-fg-color: #f4f2f7;
+  --md-mermaid-edge-color: #c4b5fd;
+  --md-mermaid-label-bg-color: #0e0c12;
+  --md-mermaid-label-fg-color: #f4f2f7;
+}
+
+.md-header {
+  background-color: var(--nfl-brand);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(217, 119, 6, 0.22) 0,
+    rgba(217, 119, 6, 0.22) 2px,
+    transparent 2px,
+    transparent 64px
+  );
+  border-bottom: 4px solid var(--nfl-amber);
+  box-shadow: 0 2px 6px rgba(8, 7, 11, 0.35);
+}
+
+.md-header__title {
+  font-family: var(--nfl-headline);
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--nfl-heading);
+  font-weight: 700;
+}
+
+.md-nav__item--section > .md-nav__link {
+  font-family: var(--nfl-headline);
+  color: var(--nfl-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.md-nav__link:hover,
+.md-typeset a:hover {
+  color: var(--nfl-orange);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--nfl-headline);
+  color: var(--nfl-heading);
+  letter-spacing: 0.02em;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  font-size: 2.1em;
+  text-transform: uppercase;
+  padding-bottom: 0.3em;
+  border-bottom: 4px solid var(--nfl-amber);
+}
+
+.md-typeset h2 {
+  font-weight: 600;
+  padding-left: 0.7rem;
+  border-left: 5px solid var(--nfl-gold);
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+}
+
+.md-typeset strong {
+  color: var(--nfl-heading);
+}
+
+.md-typeset table:not([class]) {
+  border: 0.05rem solid var(--nfl-line);
+  border-radius: 0.3rem;
+  font-size: 0.92rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--nfl-brand);
+  color: #ffffff;
+  font-family: var(--nfl-headline);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background-color: var(--nfl-stripe);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.85rem;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--nfl-headline);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.md-typeset .admonition.abstract,
+.md-typeset details.abstract {
+  border-color: var(--nfl-gold);
+  background-color: color-mix(in srgb, var(--nfl-gold) 7%, transparent);
+}
+
+.md-typeset .abstract > .admonition-title,
+.md-typeset .abstract > summary {
+  background-color: color-mix(in srgb, var(--nfl-gold) 16%, transparent);
+}
+
+.md-typeset .abstract > .admonition-title::before,
+.md-typeset .abstract > summary::before {
+  background-color: var(--nfl-gold);
+}
+
+.md-typeset .admonition.note,
+.md-typeset details.note,
+.md-typeset .admonition.info,
+.md-typeset details.info {
+  border-color: var(--nfl-link);
+  background-color: color-mix(in srgb, var(--nfl-link) 7%, transparent);
+}
+
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary,
+.md-typeset .info > .admonition-title,
+.md-typeset .info > summary {
+  background-color: color-mix(in srgb, var(--nfl-link) 16%, transparent);
+}
+
+.md-typeset .note > .admonition-title::before,
+.md-typeset .note > summary::before,
+.md-typeset .info > .admonition-title::before,
+.md-typeset .info > summary::before {
+  background-color: var(--nfl-link);
+}
+
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  border-color: var(--nfl-orange);
+  background-color: color-mix(in srgb, var(--nfl-orange) 7%, transparent);
+}
+
+.md-typeset .warning > .admonition-title,
+.md-typeset .warning > summary {
+  background-color: color-mix(in srgb, var(--nfl-orange) 16%, transparent);
+  font-weight: 700;
+}
+
+.md-typeset .warning > .admonition-title::before,
+.md-typeset .warning > summary::before {
+  background-color: var(--nfl-orange);
+}
+
+.md-typeset pre > code {
+  border-left: 3px solid var(--nfl-amber);
+}
+
+.md-typeset code,
+.md-typeset pre > code,
+.md-typeset pre code {
+  color: var(--md-code-fg-color);
+}
+
+.md-typeset .video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1em 0;
+  border: 3px solid var(--nfl-amber);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.md-typeset .video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .md-typeset img {
   max-width: 100%;
   height: auto;
   display: block;
   margin: 1.4rem auto;
   border-radius: 8px;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--nfl-line);
+  background-color: #f6f5f8;
+  box-shadow: 0 2px 8px rgba(8, 7, 11, 0.18);
 }
 
-/* Tables: a touch larger and easier to read. */
-.md-typeset table:not([class]) {
-  font-size: 0.92rem;
-}
-
-/* Center rendered mermaid diagrams. */
 .md-typeset .mermaid {
   text-align: center;
   margin: 1.6rem 0;
 }
 
-/* Inline code stands out a little more in dark mode. */
-[data-md-color-scheme="slate"] .md-typeset code {
-  background-color: rgba(255, 255, 255, 0.08);
+.md-footer-meta {
+  background-color: var(--md-footer-bg-color--dark);
+  border-top: 3px solid var(--nfl-amber);
 }
 
-/* Left navigation: larger, clearer link text. */
-.md-nav {
-  font-size: 0.9rem;
-}
-
-/* The site title at the top of the left nav. */
-.md-nav--primary > .md-nav__title {
-  font-size: 1.05rem;
+.md-copyright {
+  color: #ffffff;
   font-weight: 700;
-}
-
-/* Each page link in the left nav. */
-.md-nav__item .md-nav__link {
-  font-size: 1.05rem;
-  line-height: 1.5;
-  padding: 0.15rem 0;
-}
-
-/* The currently open page stands out. */
-.md-nav__link--active {
-  font-weight: 700;
-}
-
-/* Slightly wider left sidebar so bigger links do not wrap awkwardly. */
-@media screen and (min-width: 76.25em) {
-  .md-sidebar--primary {
-    width: 13rem;
-  }
-}
-
-/* No per-page table of contents anywhere: hide the right-hand TOC column so the
-   left navigation is the only index, one entry per page. */
-.md-sidebar--secondary,
-.md-nav--secondary {
-  display: none !important;
-}
-
-/* Reclaim the space the TOC column used so content is centered. */
-@media screen and (min-width: 76.25em) {
-  .md-content {
-    max-width: none;
-  }
 }

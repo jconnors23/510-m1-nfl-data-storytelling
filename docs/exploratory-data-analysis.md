@@ -11,9 +11,10 @@ A team's season can be measured by its **win–loss record** or by its **point d
 
 For how each column is built, see [data preparation and feature engineering](feature-engineering.md). For the steps to run it yourself, see the [reproduction pipeline](reproduction-pipeline.md). The finished table is `data/processed/2024_record_vs_diff.csv`. The [notebook](../notebooks/2024-ranking-walkthrough.ipynb) runs the same steps and saves nothing.
 
-**The main question:** if you rank all 32 teams by record, and separately by point differential, how far does a team move between the two lists?
+!!! abstract "The main question"
+    If you rank all 32 teams by record, and separately by point differential, how far does a team move between the two lists?
 
-**The answer:** *5 of 32 teams move at least 6 places — 16%, or about 1 in 6.* In all five, the team ranks **higher by record than by point differential** — it won often, but its season point differential was more modest than its record suggests. That share is small enough that the two measures usually agree, but large enough that a mismatch is not a fluke: roughly one team in six lands in a very different place depending on which measure you lead with.
+    **The answer:** 5 of 32 teams move at least 6 places — 16%, or about 1 in 6. In all five, the team ranks **higher by record than by point differential** — it won often, but its season point differential was more modest than its record suggests. That share is small enough that the two measures usually agree, but large enough that a mismatch is not a fluke.
 
 The two measures count different things, and that is the whole reason they can rank the same team in very different places:
 
@@ -35,7 +36,7 @@ A team is a **mismatch** when it sits **at least 6 places apart** on the two lis
 
 Across all 32 teams, the typical move between the two lists is small — the **average gap is 2.9 places**. The mismatch cutoff sits at 6. The chart below shows the full spread: most teams sit at a gap of 0–5, and only five reach 6 or more.
 
-![Bar chart counting how many teams fall at each ranking-gap value from 0 to 10. Bars up to 5 are gray; bars at 6 and above are red, with a dashed line marking the mismatch cutoff of 6. A dashed reference line marks the average gap (2.9), and a callout notes that 5 of 32 teams (16%) are mismatches.](figures/rank-gap-distribution.png)
+![Bar chart counting how many teams fall at each ranking-gap value from 0 to 10. Bars up to 5 are gray; bars at 6 and above are orange, with a dashed line marking the mismatch cutoff of 6. A dashed reference line marks the average gap (2.9), and a callout notes that 5 of 32 teams (16%) are mismatches.](figures/rank-gap-distribution.png)
 
 ```mermaid
 flowchart TD
@@ -44,7 +45,7 @@ flowchart TD
   rec --> gap["How many places apart<br/>(rank_gap)"]
   sco --> gap
   gap --> flag{"6 or more<br/>places apart?"}
-  flag -->|yes| mm["Mismatch (red)"]
+  flag -->|yes| mm["Mismatch (orange)"]
   flag -->|no| ok["Similar place on both lists (gray)"]
 ```
 
@@ -73,7 +74,7 @@ All three charts here are drawn by `scripts/record_vs_diff_charts.py`. The noteb
 
 ### Scatter — Win Percentage vs. Season Point Differential
 
-![Scatter chart of every 2024 team, plotting win percentage on the horizontal axis against season point differential on the vertical axis. Each team is labeled with its code, the five mismatch teams are in red, and the four quadrants formed by the .500-record and even-differential crosshairs are shaded with a key naming what each region means.](figures/record-vs-diff-augmented.png)
+![Scatter chart of every 2024 team, plotting win percentage on the horizontal axis against season point differential on the vertical axis. Each team is labeled with its code, the five mismatch teams are in orange, and the four quadrants formed by the .500-record and even-differential crosshairs are shaded with a key naming what each region means.](figures/record-vs-diff-augmented.png)
 
 Each dot is one team's 2024 season, and the shaded background says what winning-and-scoring combination each region represents.
 
@@ -81,7 +82,7 @@ Each dot is one team's 2024 season, and the shaded background says what winning-
 - **Farther up:** larger season point differential.
 - **Dashed line:** the average season point differential at each win percentage across the 32 teams (an ordinary least-squares trend line, not a line where the two are equal). A team above it outscored opponents by more than its record suggests; a team below it by less.
 - **Background color:** the quadrant key names each region — for example, the orange band (bottom-right) is *won a lot but with a small or negative point differential*, where most mismatch teams sit.
-- **Red dots:** the **five mismatch teams** (6 or more places apart). Each is labeled with its record and where it ranks on each list:
+- **Orange dots:** the **five mismatch teams** (6 or more places apart). Each is labeled with its record and where it ranks on each list:
   - KC: 15–2, 1st by record, 11th by point differential
   - MIN: 14–3, 3rd and 9th
   - HOU: 10–7, 10th and 16th
@@ -92,9 +93,9 @@ The two crosshair lines mark a **.500 record** (50 across) and an **even point d
 
 ### Dumbbell — Where Each Mismatch Team Sits on the Two Lists
 
-![Dumbbell chart of the five mismatch teams. For each team, a gray dot marks its record ranking and a red dot marks its point-differential ranking, joined by a line; a longer line means a larger gap.](figures/record-ahead-dumbbell.png)
+![Dumbbell chart of the five mismatch teams. For each team, a purple-gray dot marks its record ranking and an orange dot marks its point-differential ranking, joined by a line; a longer line means a larger gap.](figures/record-ahead-dumbbell.png)
 
-Each row is one of the five red teams. The gray dot is where the team ranks by record, the red dot where it ranks by point differential, and the line between them is the gap. Kansas City: 1st by record, 11th by point differential — a 10-place gap, the widest in the league.
+Each row is one of the five mismatch teams. The purple-gray dot is where the team ranks by record, the orange dot where it ranks by point differential, and the line between them is the gap. Kansas City: 1st by record, 11th by point differential — a 10-place gap, the widest in the league.
 
 ## What These Numbers Can and Cannot Tell You
 

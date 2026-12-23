@@ -13,7 +13,8 @@ The path has four scripts: `pull_schedules.py` downloads the games, `record_vs_d
 
 Clone the repository, install the packages, run the scripts in order, then read the pages. Two scripts build the data (download, then table) and two draw the charts.
 
-**Run environment:** Python 3.11 or newer (the published-site build uses 3.13). The package versions are pinned in `requirements.txt` — pandas, matplotlib, seaborn, and ipykernel for the notebook. No other system tools are needed; the games file downloads over HTTPS from the nflverse release.
+!!! note "Run environment"
+    Python 3.11 or newer (the published-site build uses 3.13). The package versions are pinned in `requirements.txt` — pandas, matplotlib, seaborn, and ipykernel for the notebook. No other system tools are needed; the games file downloads over HTTPS from the nflverse release.
 
 ```mermaid
 flowchart TD
@@ -64,8 +65,8 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-  table["32-team table"] --> scatter["Scatter: win percentage vs point_diff<br/>gray = similar place on both lists, red = mismatch"]
-  table --> bar["Dumbbell: both rankings for the five red teams"]
+  table["32-team table"] --> scatter["Scatter: win percentage vs point_diff<br/>gray = similar place on both lists, orange = mismatch"]
+  table --> bar["Dumbbell: both rankings for the five mismatch teams"]
   table --> gap["Gap distribution: how many teams sit at each rank_gap"]
   table --> map["Feature chart: one row per column"]
 ```

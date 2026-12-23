@@ -1,16 +1,33 @@
-# 2024 NFL Record vs. Point Differential
-
-### 📊 Read the full write-up: **[jconnors23.github.io/510-m1-nfl-data-storytelling](https://jconnors23.github.io/510-m1-nfl-data-storytelling/)**
-### 🎥 Watch the presentation: **[youtu.be/sqv3Oi22v5w](https://youtu.be/sqv3Oi22v5w?si=4DbluZcx6Qlugwai)**
-### 🤖 How AI was used: **[design manifest](design-manifest.md)**
+# NFL Data Storytelling
 
 Win–loss record and point differential (total points scored minus total points allowed) are two standard measures of a football team's season, and they can rank the same team quite differently. This project ranks all 32 teams by each measure for the 2024 regular season and identifies the five teams whose rankings differ by at least six places. Kansas City, for instance, ranked 1st by record (15–2) but 11th by point differential (+59). The conclusion is straightforward: on its own, neither measure fully captures how good a team was.
+
+**Presentation video: [watch it on YouTube](https://www.youtube.com/watch?v=sqv3Oi22v5w).**
+
+[![Thumbnail of the NFL Data Storytelling presentation. Click to watch it on YouTube.](https://img.youtube.com/vi/sqv3Oi22v5w/maxresdefault.jpg)](https://www.youtube.com/watch?v=sqv3Oi22v5w)
+
+- **Documentation:** [https://jconnors23.github.io/510-m1-nfl-data-storytelling/](https://jconnors23.github.io/510-m1-nfl-data-storytelling/)
+- **Code:** [https://github.com/jconnors23/510-m1-nfl-data-storytelling](https://github.com/jconnors23/510-m1-nfl-data-storytelling)
+- **Course:** Duke AIPI 510, Module 1
+- **How AI was used:** [design manifest](design-manifest.md)
+
+> **Unofficial coursework project.** Not affiliated with or endorsed by the National Football League. Team names are used only to identify the teams.
+
+## Linked Series
+
+This is **Module 1** of a linked three-project NFL analytics series for Duke AIPI 510. The projects share nflverse data and a documentation style. Each repository is independent.
+
+| Project | What it is | Code | Docs | Video |
+| --- | --- | --- | --- | --- |
+| **1. NFL Data Storytelling** (this project) | 2024 record vs. point differential | [GitHub](https://github.com/jconnors23/510-m1-nfl-data-storytelling) | [Docs](https://jconnors23.github.io/510-m1-nfl-data-storytelling/) | [YouTube](https://www.youtube.com/watch?v=sqv3Oi22v5w) |
+| **2. NFL Statistical Analysis** | Pilot study of whether weekly TV picks move implied win chances | [GitHub](https://github.com/jconnors23/510-m2-nfl-statistical-analysis) | [Docs](https://jconnors23.github.io/510-m2-nfl-statistical-analysis/) | [YouTube](https://www.youtube.com/watch?v=DD7weJ0z4f8) |
+| **3. NFL Prediction Analytics** | Pre-game winner predictor, MLflow, Lambda, and a CloudFront app | [GitHub](https://github.com/jconnors23/510-m3-nfl-prediction-analytics) | [Docs](https://jconnors23.github.io/510-m3-nfl-prediction-analytics/) | [YouTube](https://www.youtube.com/watch?v=Om_aYeCCiZE) |
 
 ## Documentation
 
 The **[live documentation site](https://jconnors23.github.io/510-m1-nfl-data-storytelling/)** is the best way to read this project. The same pages live in [`docs/`](docs/index.md) and read in this order:
 
-1. [Project overview](docs/index.md)
+1. [Overview](docs/index.md)
 2. [Data preparation & feature engineering](docs/feature-engineering.md)
 3. [Reproduction pipeline](docs/reproduction-pipeline.md) — the exact commands to rebuild the data and charts
 4. [Exploratory data analysis](docs/exploratory-data-analysis.md)
@@ -23,9 +40,18 @@ The [2024 ranking walkthrough notebook](notebooks/2024-ranking-walkthrough.ipynb
 The site is built with [MkDocs](https://www.mkdocs.org/) and the Material theme, and deploys automatically to GitHub Pages on every push to `main` via `.github/workflows/docs.yml`. To preview it locally:
 
 ```bash
-pip install mkdocs-material
-mkdocs serve          # http://127.0.0.1:8000
+python3 -m venv .venv
 ```
+
+```bash
+.venv/bin/python -m pip install mkdocs-material -r requirements.txt
+```
+
+```bash
+.venv/bin/mkdocs serve
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
 ## Details
 

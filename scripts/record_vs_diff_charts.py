@@ -35,13 +35,22 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # 32-team ranking written by record_vs_diff.py (one row per team).
 TABLE_PATH = REPO_ROOT / "data" / "processed" / "2024_record_vs_diff.csv"
 FIGURES_DIR = REPO_ROOT / "data" / "figures"
+DOCS_FIGURES_DIR = REPO_ROOT / "docs" / "figures"
 
-# Slide colors: red = mismatch team, gray = record and scoring rank sit close.
-MISMATCH_COLOR = "#c41e3a"
-MATCH_COLOR = "#5c6b7a"
-TREND_COLOR = "#a8b3bd"
-TITLE_COLOR = "#222222"
-MUTED_TEXT = "#5a6570"
+# Same palette as NFL Prediction Analytics: purple, orange, gold, amber.
+PAPER = "#f6f5f8"
+TITLE_COLOR = "#3b1a78"
+MISMATCH_COLOR = "#c2410c"
+MATCH_COLOR = "#6b6280"
+AMBER = "#d97706"
+TREND_COLOR = "#8e8a96"
+MUTED_TEXT = "#55525c"
+SPINE_COLOR = "#d6d3dc"
+GRID_COLOR = "#efedf3"
+QUADRANT_STRONG = "#3b1a78"
+QUADRANT_FLAT = AMBER
+QUADRANT_UNLUCKY = "#5b21b6"
+QUADRANT_WEAK = MISMATCH_COLOR
 
 # Where each mismatch team's callout box sits relative to its dot, in points.
 # These offsets are hand-tuned to keep the three-line boxes off the dots and
@@ -93,8 +102,8 @@ def style_slide_axes(ax: plt.Axes) -> None:
     """Trim the spines and ticks so a chart reads like a slide, not a spreadsheet."""
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#c5ccd3")
-    ax.spines["bottom"].set_color("#c5ccd3")
+    ax.spines["left"].set_color(SPINE_COLOR)
+    ax.spines["bottom"].set_color(SPINE_COLOR)
     ax.tick_params(colors=MUTED_TEXT, labelsize=11)
     ax.set_axisbelow(True)
 
@@ -121,7 +130,7 @@ def centered_title(
     fig.text(0.5, title_y, title, fontsize=18, fontweight="bold",
              color=TITLE_COLOR, ha="center", va="top")
     line = plt.Line2D([0.30, 0.70], [rule_y, rule_y], transform=fig.transFigure,
-                      color=TITLE_COLOR, linewidth=1.6)
+                      color=AMBER, linewidth=2.2)
     fig.add_artist(line)
     if subtitle:
         fig.text(0.5, subtitle_y, subtitle, fontsize=11, color=MUTED_TEXT,
@@ -131,9 +140,11 @@ def centered_title(
 def save_figure(fig: plt.Figure, name: str) -> Path:
     """Write a figure into data/figures/ at slide resolution and close it."""
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     out = FIGURES_DIR / name
     # 180 dpi keeps the PNG sharp on GitHub and the docs site without a huge file.
-    fig.savefig(out, dpi=180, bbox_inches="tight", facecolor="white")
+    fig.savefig(out, dpi=180, bbox_inches="tight", facecolor=PAPER)
+    fig.savefig(DOCS_FIGURES_DIR / name, dpi=180, bbox_inches="tight", facecolor=PAPER)
     plt.close(fig)
     return out
 
@@ -171,7 +182,8 @@ def plot_scatter_augmented(
     """
     sns.set_theme(style="white", context="talk")
     fig, ax = plt.subplots(figsize=(13.2, 8.0))
-    fig.patch.set_facecolor("white")
+    fig.patch.set_facecolor(PAPER)
+    ax.set_facecolor(PAPER)
 
     x_lo, x_hi = 12, 100
     y_lo, y_hi = -230, 260
@@ -179,10 +191,10 @@ def plot_scatter_augmented(
     # Four regions split at x=50 (a .500 record) and y=0 (an even point
     # differential). Each has one saturated key color; the fill drawn on the
     # plot is a light version of that same color so the dots stay legible.
-    q_strong = "#2e7d43"   # won a lot AND outscored opponents (top-right)
-    q_flat = "#d98a1f"     # won a lot, small or negative point differential (bottom-right)
-    q_unlucky = "#2f6da3"  # losing record, positive point differential (top-left)
-    q_weak = "#b23a48"     # losing record AND outscored (bottom-left)
+    q_strong = QUADRANT_STRONG   # won a lot AND outscored opponents (top-right)
+    q_flat = QUADRANT_FLAT       # won a lot, small or negative point differential (bottom-right)
+    q_unlucky = QUADRANT_UNLUCKY  # losing record, positive point differential (top-left)
+    q_weak = QUADRANT_WEAK       # losing record AND outscored (bottom-left)
     fill_alpha = 0.16
 
     ax.add_patch(plt.Rectangle((50, 0), x_hi - 50, y_hi, color=q_strong, alpha=fill_alpha, zorder=0))
@@ -232,14 +244,14 @@ def plot_scatter_augmented(
             textcoords="offset points",
             xytext=CALLOUT_OFFSET.get(row["team"], (12, 10)),
             fontsize=9, color=MISMATCH_COLOR, fontweight="bold", linespacing=1.25,
-            bbox={"boxstyle": "round,pad=0.3", "facecolor": "white",
-                  "edgecolor": MISMATCH_COLOR, "alpha": 0.92, "linewidth": 0.8},
+            bbox={"boxstyle": "round,pad=0.3", "facecolor": PAPER,
+                  "edgecolor": MISMATCH_COLOR, "alpha": 0.96, "linewidth": 0.8},
             arrowprops={"arrowstyle": "-", "color": MISMATCH_COLOR, "lw": 0.8,
                         "shrinkA": 1, "shrinkB": 6},
         )
 
-    ax.axhline(0, color="#5a6570", linewidth=1.6, zorder=1)
-    ax.axvline(50, color="#5a6570", linewidth=1.6, zorder=1)
+    ax.axhline(0, color=MATCH_COLOR, linewidth=1.6, zorder=1)
+    ax.axvline(50, color=MATCH_COLOR, linewidth=1.6, zorder=1)
     ax.set_xlabel("Win percentage   \u2192  more wins", fontsize=12,
                   color=TITLE_COLOR, fontweight="bold")
     ax.set_ylabel("Season point differential   \u2192  more points scored than allowed",
@@ -247,7 +259,7 @@ def plot_scatter_augmented(
     centered_title(
         fig,
         "Record vs. Season Point Differential, 2024",
-        "Each dot is a team (red = mismatch). The dashed line is the average point "
+        "Each dot is a team (orange = mismatch). The dashed line is the average point "
         "differential at each win percentage; background color names each region.",
     )
 
@@ -260,7 +272,7 @@ def plot_scatter_augmented(
     ]
     legend = ax.legend(
         handles=quadrant_key, title="What Each Quadrant Means",
-        frameon=True, framealpha=1.0, edgecolor="#c5ccd3",
+        frameon=True, framealpha=1.0, facecolor=PAPER, edgecolor=SPINE_COLOR,
         loc="lower right", fontsize=12, title_fontsize=13,
         labelcolor=TITLE_COLOR, handlelength=2.2, handleheight=1.6,
         borderpad=1.0, labelspacing=0.7,
@@ -269,7 +281,7 @@ def plot_scatter_augmented(
 
     ax.set_xlim(x_lo, x_hi)
     ax.set_ylim(y_lo, y_hi)
-    ax.grid(axis="both", color="#e3e7eb", linewidth=0.7)
+    ax.grid(axis="both", color=GRID_COLOR, linewidth=0.7)
     style_slide_axes(ax)
     # Reserve just the title block at the top; the plot starts right below it.
     fig.subplots_adjust(top=0.90, bottom=0.09, left=0.075, right=0.975)
@@ -279,11 +291,11 @@ def plot_scatter_augmented(
 def plot_dumbbell(teams: pd.DataFrame) -> Path:
     """Dumbbell: each mismatch team's two rankings, joined by a line.
 
-    For every mismatch team a gray dot marks its record ranking and a red dot
+    For every mismatch team a purple-gray dot marks its record ranking and an orange dot
     marks its point-differential ranking; the line between them is the gap. The
     chart shows both where each ranking sits (1st vs 11th) and how far apart the
     two are. In 2024 all five teams rank higher by record than by point
-    differential, so every red dot sits to the right of its gray dot.
+    differential, so every orange dot sits to the right of its purple-gray dot.
     """
     sns.set_theme(style="white", context="talk")
     # Smallest gap at the top so Kansas City (the largest) sits at the bottom.
@@ -294,13 +306,14 @@ def plot_dumbbell(teams: pd.DataFrame) -> Path:
     ys = list(range(len(mismatch_teams)))
 
     fig, ax = plt.subplots(figsize=(12.5, 6.0))
-    fig.patch.set_facecolor("white")
+    fig.patch.set_facecolor(PAPER)
+    ax.set_facecolor(PAPER)
 
     # The connecting line is the ranking gap.
     for yi, (_, row) in zip(ys, mismatch_teams.iterrows()):
         ax.plot(
             [row["rank_win_pct"], row["rank_point_diff"]], [yi, yi],
-            color="#c5ccd3", linewidth=2.5, zorder=1,
+            color=SPINE_COLOR, linewidth=2.5, zorder=1,
         )
     ax.scatter(mismatch_teams["rank_win_pct"], ys, color=MATCH_COLOR, s=150,
                zorder=2, label="Record ranking")
@@ -322,7 +335,7 @@ def plot_dumbbell(teams: pd.DataFrame) -> Path:
     centered_title(
         fig,
         "Where Each Mismatch Team Ranks on the Two Lists, 2024",
-        "Each line links a team's record ranking (gray) to its point-differential ranking (red). "
+        "Each line links a team's record ranking (purple-gray) to its point-differential ranking (orange). "
         "The longer the line, the larger the gap.",
     )
     ax.legend(frameon=False, loc="lower right", fontsize=10, labelcolor=MUTED_TEXT)
@@ -330,7 +343,7 @@ def plot_dumbbell(teams: pd.DataFrame) -> Path:
     # A little headroom above the top row and below the bottom row so the dot
     # labels and the bottom team do not touch the frame.
     ax.set_ylim(-0.6, len(mismatch_teams) - 0.4)
-    ax.grid(axis="x", color="#eef1f4", linewidth=1)
+    ax.grid(axis="x", color=GRID_COLOR, linewidth=1)
     ax.grid(axis="y", visible=False)
     style_slide_axes(ax)
     fig.subplots_adjust(top=0.88, bottom=0.11, left=0.12, right=0.975)
@@ -354,7 +367,8 @@ def plot_rank_gap_distribution(teams: pd.DataFrame) -> Path:
     mean_gap = teams["rank_gap"].mean()
 
     fig, ax = plt.subplots(figsize=(11.8, 6.0))
-    fig.patch.set_facecolor("white")
+    fig.patch.set_facecolor(PAPER)
+    ax.set_facecolor(PAPER)
     colors = [MISMATCH_COLOR if g >= 6 else MATCH_COLOR for g in counts.index]
     ax.bar(counts.index, counts.values, color=colors, width=0.8, zorder=2)
     for g, c in counts.items():
@@ -369,23 +383,23 @@ def plot_rank_gap_distribution(teams: pd.DataFrame) -> Path:
     # right-skewed count, so it is left off). Label sits to the right of the
     # line, like the cutoff label, and above the bars so it stays clear of the
     # nearby count.
-    stat_color = "#1f2933"
+    stat_color = TITLE_COLOR
     ax.axvline(mean_gap, color=stat_color, linewidth=2.0, linestyle="--", zorder=4)
     ax.text(mean_gap + 0.15, y_top * 0.94, f"average gap ({mean_gap:.1f})",
             color=stat_color, fontsize=10, fontweight="bold",
             ha="left", va="top")
 
-    # The cutoff sits at 5.5 so the line falls between the gray and red bars.
+    # The cutoff sits at 5.5 so the line falls between the gray and orange bars.
     ax.axvline(5.5, color=MISMATCH_COLOR, linewidth=1.6, linestyle="--", zorder=3)
     ax.text(5.6, y_top * 0.52, "mismatch\ncutoff (6)",
             color=MISMATCH_COLOR, fontsize=10, fontweight="bold", va="top")
 
-    # Headline metric over the red region: how many teams cleared the cutoff.
+    # Headline metric over the orange region: how many teams cleared the cutoff.
     ax.text(
         counts.index.max(), y_top * 0.9,
         f"{n_mismatch} of {total} teams\n({pct_mismatch}%) are mismatches",
         color=MISMATCH_COLOR, fontsize=12, fontweight="bold", ha="right", va="top",
-        bbox={"boxstyle": "round,pad=0.4", "facecolor": "white",
+        bbox={"boxstyle": "round,pad=0.4", "facecolor": PAPER,
               "edgecolor": MISMATCH_COLOR, "linewidth": 1.2},
     )
 
@@ -394,7 +408,7 @@ def plot_rank_gap_distribution(teams: pd.DataFrame) -> Path:
     ax.set_ylabel("Number of teams", fontsize=12, color=TITLE_COLOR, fontweight="bold")
     centered_title(fig, "Ranking Gap Across All 32 Teams, 2024")
     ax.set_xticks(range(0, int(counts.index.max()) + 1))
-    ax.grid(axis="y", color="#eef1f4", linewidth=1)
+    ax.grid(axis="y", color=GRID_COLOR, linewidth=1)
     style_slide_axes(ax)
     # Title-only header (no subtitle), so a bit more plot height.
     fig.subplots_adjust(top=0.90, bottom=0.12, left=0.08, right=0.975)

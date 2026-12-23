@@ -7,8 +7,8 @@ hide:
 
 This page covers the **preprocessing and feature engineering**: how 2024 regular-season game scores become the per-team table in `data/processed/2024_record_vs_diff.csv`, one row per team. Preprocessing is the cleaning and reshaping that gets the raw scores into a usable form; feature engineering is building the new columns the analysis actually uses (the two rankings, the gap between them, and the mismatch flag). It also gives the columns, how the data changes shape along the way, and how each number is worked out. For what the results mean, see the [exploratory data analysis](exploratory-data-analysis.md). For the commands to run, see the [README](../README.md).
 
-**Where the data comes from:** the nflverse schedules release `games.csv`, filtered to 2024 regular-season games that were actually played, saved as `data/raw/nflverse_2024_reg_games.csv`.
-**What uses this table:** the season CSV feeds both chart scripts, `scripts/record_vs_diff_charts.py` and `scripts/engineered_features_chart.py`.
+!!! note "Where the data comes from"
+    The nflverse schedules release `games.csv`, filtered to 2024 regular-season games that were actually played, saved as `data/raw/nflverse_2024_reg_games.csv`. The season CSV feeds both chart scripts, `scripts/record_vs_diff_charts.py` and `scripts/engineered_features_chart.py`.
 
 Each starting row is one finished game and its two scores (`home_score`, `away_score`). Anything play-by-play (yards, turnovers, individual stats) is not included. Season `point_diff`, the record ranking (`rank_win_pct`), and the point-differential ranking (`rank_point_diff`) are all just summaries of those same 272 games. Opponent quality, injuries, and rest are not in these columns.
 

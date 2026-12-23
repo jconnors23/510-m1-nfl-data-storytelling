@@ -1,14 +1,11 @@
-site_name: NFL Record vs. Point Differential (2024)
-site_description: >-
-  Lines up 2024 NFL teams by win-loss record and by point differential, and
-  finds the teams that land in very different spots on the two lists.
-# The public URL of the deployed site. Material uses it for canonical links and
-# social-card / preview metadata; without it those point at the wrong place.
+site_name: NFL Data Storytelling
 site_url: https://jconnors23.github.io/510-m1-nfl-data-storytelling/
 repo_url: https://github.com/jconnors23/510-m1-nfl-data-storytelling
-# Labels the repository button in the site header so the code is one click away
-# from every page.
-repo_name: jconnors23/510-m1-nfl-data-storytelling
+repo_name: 510-m1-nfl-data-storytelling
+site_author: Josiah Connors
+site_description: Ranks 2024 NFL teams by win-loss record and by point differential, and finds the teams that land in very different places on the two lists.
+copyright: NFL Data Storytelling is a coursework project in sports analytics. It is not affiliated with or endorsed by the National Football League.
+
 docs_dir: docs
 
 # Docs pages link to repo-tree files that live outside docs_dir on purpose
@@ -16,7 +13,7 @@ docs_dir: docs
 # repository on GitHub. Those cross-tree links are not part of the built site,
 # so relative-link resolution is downgraded from error to info; any broken
 # in-site anchor still fails the build. The figures/ images DO resolve in the
-# site via the docs/figures symlink, so they are not affected.
+# site via docs/figures, so they are not affected.
 validation:
   links:
     not_found: info
@@ -26,30 +23,37 @@ validation:
 
 theme:
   name: material
-  # Force dark mode (no OS-based switching, no toggle).
   palette:
-    scheme: slate
-    primary: black
-    accent: red
-  # A small, explicit header icon. Without one, Material's default book logo is
-  # an inline SVG that renders full-width for a moment before the CSS loads,
-  # which looks like a giant black book on a slow or interrupted first paint.
-  icon:
-    logo: material/chart-scatter-plot
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to the dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to the light theme
   font:
     text: Inter
     code: JetBrains Mono
+  icon:
+    logo: material/football
+  favicon: assets/favicon.svg
   features:
-    # navigation.instant is intentionally left off: on a small site its benefit
-    # is marginal, and its content-swap can flash unstyled markup on first load.
-    - navigation.top         # back-to-top button
-    - navigation.footer      # previous / next links at the page bottom
-    - content.code.copy      # copy button on code blocks
-    - search.suggest         # inline search completions
-    - search.highlight       # highlight the matched terms on the opened page
+    - navigation.top
+    - navigation.sections
+    - navigation.footer
+    - content.code.copy
+    - search.suggest
+    - search.highlight
 
 plugins:
-  - search   # Material's built-in search; omitting the plugins block disables it
+  - search
 
 extra_css:
   - stylesheets/extra.css
@@ -59,8 +63,7 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - tables
-  - toc:
-      permalink: true
+  - pymdownx.highlight
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -68,7 +71,7 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
 
 nav:
-  - Project Overview: index.md
+  - Overview: index.md
   - Data Preparation & Feature Engineering: feature-engineering.md
   - Reproduction Pipeline: reproduction-pipeline.md
   - Exploratory Data Analysis: exploratory-data-analysis.md

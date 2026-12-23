@@ -22,7 +22,7 @@ For the 2024 regular season, it ranked all 32 NFL teams two ways — **by win–
 
 ## Limitations
 
-- It **describes** the finished 2024 regular season over 17 games per team. Both numbers leave out the opponent, injuries, one-score games, and points scored after a game is decided, so they measure results rather than underlying team quality.
-- With 17 games per team, the sample is small, so the findings speak to 2024 alone.
+!!! warning "What these numbers do not prove"
+    This **describes** the finished 2024 regular season over 17 games per team. Both numbers leave out the opponent, injuries, one-score games, and points scored after a game is decided, so they measure results rather than underlying team quality. With 17 games per team, the sample is small, so the findings speak to 2024 alone.
 
 **See also:** [exploratory data analysis](exploratory-data-analysis.md) · [data preparation and feature engineering](feature-engineering.md) · [reproduction pipeline](reproduction-pipeline.md) · [README](../README.md)
