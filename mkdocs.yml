@@ -72,6 +72,7 @@ markdown_extensions:
 
 nav:
   - Overview: index.md
+  - Presentation: presentation.md
   - Data Preparation & Feature Engineering: feature-engineering.md
   - Reproduction Pipeline: reproduction-pipeline.md
   - Exploratory Data Analysis: exploratory-data-analysis.md

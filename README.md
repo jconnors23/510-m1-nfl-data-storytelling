@@ -2,7 +2,7 @@
 
 Win–loss record and point differential (total points scored minus total points allowed) are two standard measures of a football team's season, and they can rank the same team quite differently. This project ranks all 32 teams by each measure for the 2024 regular season and identifies the five teams whose rankings differ by at least six places. Kansas City, for instance, ranked 1st by record (15–2) but 11th by point differential (+59). The conclusion is straightforward: on its own, neither measure fully captures how good a team was.
 
-**Presentation video: [watch it on YouTube](https://www.youtube.com/watch?v=sqv3Oi22v5w).**
+**Presentation video: [watch it on YouTube](https://www.youtube.com/watch?v=sqv3Oi22v5w).** The slide deck is [docs/assets/presentation-slides.pdf](docs/assets/presentation-slides.pdf); the same slides are on the [presentation page](https://jconnors23.github.io/510-m1-nfl-data-storytelling/presentation/).
 
 [![Thumbnail of the NFL Data Storytelling presentation. Click to watch it on YouTube.](https://img.youtube.com/vi/sqv3Oi22v5w/maxresdefault.jpg)](https://www.youtube.com/watch?v=sqv3Oi22v5w)
 
@@ -28,10 +28,11 @@ This is **Module 1** of a linked three-project NFL analytics series for Duke AIP
 The **[live documentation site](https://jconnors23.github.io/510-m1-nfl-data-storytelling/)** is the best way to read this project. The same pages live in [`docs/`](docs/index.md) and read in this order:
 
 1. [Overview](docs/index.md)
-2. [Data preparation & feature engineering](docs/feature-engineering.md)
-3. [Reproduction pipeline](docs/reproduction-pipeline.md) — the exact commands to rebuild the data and charts
-4. [Exploratory data analysis](docs/exploratory-data-analysis.md)
-5. [Conclusions](docs/conclusions.md)
+2. [Presentation](docs/presentation.md) — video, PDF, and the eight slides
+3. [Data preparation & feature engineering](docs/feature-engineering.md)
+4. [Reproduction pipeline](docs/reproduction-pipeline.md) — the exact commands to rebuild the data and charts
+5. [Exploratory data analysis](docs/exploratory-data-analysis.md)
+6. [Conclusions](docs/conclusions.md)
 
 The [2024 ranking walkthrough notebook](notebooks/2024-ranking-walkthrough.ipynb) runs the same steps cell by cell.
 

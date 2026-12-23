@@ -120,6 +120,7 @@ That has real stakes beyond football, because the same habit shows up wherever p
 
 - **One metric drives decisions.** Playoff seeding, awards, betting lines, and job security lean on records and rankings. If a single number is treated as the full truth, teams, players, and coaches can be judged unfairly — rewarded for close-win luck or punished for a few lopsided losses.
 - **Small samples get over-read.** Seventeen games is not many. Presenting a 17-game number as a settled fact, without noting the uncertainty, overstates how much it proves.
+- **Over-indexing for prediction.** Feeding only record, or only point differential, into a ranking or a model treats an incomplete 17-game summary as if it were team strength. That is the same mistake this project is written to catch.
 - **Framing is a choice.** The same team can be shown as elite (by record) or ordinary (by point differential). An honest presentation shows both and says what each leaves out; a slanted one picks the flattering number and stops there.
 
 The responsible practice is to **show more than one measure, name what each leaves out, and be honest about the sample size.**

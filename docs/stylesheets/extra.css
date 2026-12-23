@@ -288,6 +288,21 @@
   border: 0;
 }
 
+.md-typeset figure.slide {
+  margin: 1.8rem 0 2.2rem 0;
+}
+
+.md-typeset figure.slide img {
+  margin: 0 auto 0.6rem auto;
+  background-color: #ffffff;
+}
+
+.md-typeset figure.slide figcaption {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--md-default-fg-color--light);
+}
+
 .md-typeset img {
   max-width: 100%;
   height: auto;

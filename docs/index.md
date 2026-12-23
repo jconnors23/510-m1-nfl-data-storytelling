@@ -15,7 +15,7 @@ The repository's [README](https://github.com/jconnors23/510-m1-nfl-data-storytel
   <iframe src="https://www.youtube-nocookie.com/embed/sqv3Oi22v5w" title="NFL Data Storytelling presentation" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 </div>
 
-If the video does not load, [watch it on YouTube](https://www.youtube.com/watch?v=sqv3Oi22v5w).
+If the video does not load, [watch it on YouTube](https://www.youtube.com/watch?v=sqv3Oi22v5w). The slide deck is on the [Presentation](presentation.md) page and as a PDF: [presentation-slides.pdf](assets/presentation-slides.pdf).
 
 - **Code:** [github.com/jconnors23/510-m1-nfl-data-storytelling](https://github.com/jconnors23/510-m1-nfl-data-storytelling)
 - **Documentation:** [jconnors23.github.io/510-m1-nfl-data-storytelling](https://jconnors23.github.io/510-m1-nfl-data-storytelling/)
@@ -44,7 +44,7 @@ This is **Module 1** of a linked three-project NFL analytics series for Duke AIP
 
 ## Audience and Motivation
 
-The audience is anyone who reads or repeats NFL standings — fans, writers, and analysts — plus students learning to question a single summary statistic. Records are quoted constantly ("they were 15–2!") as if a record alone settles how good a team was. This project shows, with one full season of data, that **a team can rank near the top by record and only in the middle by point differential** — the two rankings place the same team many spots apart — so a careful reader should look at both.
+The audience is NFL fans, sports media, and anyone who builds rankings or predictions from a short list of stats — plus students learning to question a single summary statistic. Records are quoted constantly ("they were 15–2!") as if a record alone settles how good a team was. This project shows, with one full season of data, that **a team can rank near the top by record and only in the middle by point differential** — the two rankings place the same team many spots apart — so a careful reader should look at both. Each number is an incomplete data point; the story is in where they disagree.
 
 !!! abstract "The finding in one line"
     Five of 32 teams — about 1 in 6 — ranked at least six places apart on the two lists. All five ranked higher by record than by point differential. Same 272 games; two different stories.
@@ -76,9 +76,10 @@ flowchart TD
 
 | Page | What it covers |
 | --- | --- |
+| [Presentation](presentation.md) | The talk: video, PDF, and the eight slides |
 | [Data preparation & feature engineering](feature-engineering.md) | The steps from games to teams, the column reference, the math |
 | [Reproduction pipeline](reproduction-pipeline.md) | Diagrams of the full flow and the commands to rebuild it |
 | [Exploratory data analysis](exploratory-data-analysis.md) | The five mismatch teams, what the charts show, what the numbers can't tell you |
-| [Conclusions](conclusions.md) | The short version and how to use it |
+| [Conclusions](conclusions.md) | The short version, limits, and what to look at next |
 
 The [2024 ranking walkthrough notebook](https://github.com/jconnors23/510-m1-nfl-data-storytelling/blob/main/notebooks/2024-ranking-walkthrough.ipynb) runs the same steps cell by cell.

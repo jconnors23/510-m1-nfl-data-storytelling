@@ -19,10 +19,18 @@ For the 2024 regular season, it ranked all 32 NFL teams two ways — **by win–
 
 - **Read the two numbers together.** A record tells you how often a team won; point differential tells you by how much. When they rank a team in a similar place, either one is a fair shorthand. When they rank it in very different places, look at both before judging the team.
 - **Treat point differential as extra detail.** It adds the point margin that a record leaves out, while the schedule, injuries, and how close the games were stay outside both numbers.
+- **Do not over-index a ranking or a model on one of these numbers.** A 15–2 record or a +59 point differential is a thin input for prediction. Using either as if it were team strength overstates what 17 games can support.
+
+## Further Analysis
+
+These are the next measurements this 2024 snapshot does not make. They are the natural follow-ons from the [presentation](presentation.md) implications slide.
+
+- **More seasons, and opponent strength.** Repeat the two rankings across several years, and weight point differential by who the points came against, so a +20 against a weak team is not treated the same as +20 against a strong one.
+- **Postseason.** Test whether a team's place on each list — record versus point differential — lines up with how it actually played in the playoffs.
 
 ## Limitations
 
 !!! warning "What these numbers do not prove"
     This **describes** the finished 2024 regular season over 17 games per team. Both numbers leave out the opponent, injuries, one-score games, and points scored after a game is decided, so they measure results rather than underlying team quality. With 17 games per team, the sample is small, so the findings speak to 2024 alone.
 
-**See also:** [exploratory data analysis](exploratory-data-analysis.md) · [data preparation and feature engineering](feature-engineering.md) · [reproduction pipeline](reproduction-pipeline.md) · [README](../README.md)
+**See also:** [presentation](presentation.md) · [exploratory data analysis](exploratory-data-analysis.md) · [data preparation and feature engineering](feature-engineering.md) · [reproduction pipeline](reproduction-pipeline.md) · [README](../README.md)
